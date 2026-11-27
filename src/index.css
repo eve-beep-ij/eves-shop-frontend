@@ -1,0 +1,111 @@
+
+:root {
+  /* Golden amber: Add to cart and other buttons */
+  --shop-color: #d97706;
+  --shop-color-dark: #b45309;
+  --shop-color-darker: #92400e;
+
+  /* Burnt orange: navbar and Shop now */
+  --nav-color: #ea580c;
+  --nav-color-dark: #c2410c;
+  --nav-color-darker: #9a3412;
+
+  --bs-primary: var(--shop-color);
+  --bs-primary-rgb: 217, 119, 6;
+  --bs-link-color: var(--shop-color-dark);
+  --bs-link-hover-color: var(--shop-color-darker);
+}
+
+body {
+  background-color: #f8f9fa;
+}
+
+.shop-navbar {
+  background-color: var(--nav-color);
+}
+
+/* The cart number needs its own color, because the navbar is orange */
+.shop-navbar .badge {
+  background-color: #ffffff !important;
+  color: var(--nav-color-darker) !important;
+}
+
+/* Buttons */
+.btn {
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--shop-color);
+  --bs-btn-border-color: var(--shop-color);
+  --bs-btn-hover-bg: var(--shop-color-dark);
+  --bs-btn-hover-border-color: var(--shop-color-dark);
+  --bs-btn-active-bg: var(--shop-color-darker);
+  --bs-btn-active-border-color: var(--shop-color-darker);
+  --bs-btn-disabled-bg: var(--shop-color);
+  --bs-btn-disabled-border-color: var(--shop-color);
+}
+
+/* Burnt orange button (Shop now) */
+.btn-brand {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--nav-color);
+  --bs-btn-border-color: var(--nav-color);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--nav-color-dark);
+  --bs-btn-hover-border-color: var(--nav-color-dark);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: var(--nav-color-darker);
+  --bs-btn-active-border-color: var(--nav-color-darker);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--shop-color-dark);
+  --bs-btn-border-color: var(--shop-color);
+  --bs-btn-hover-bg: var(--shop-color);
+  --bs-btn-hover-border-color: var(--shop-color);
+  --bs-btn-active-bg: var(--shop-color-dark);
+  --bs-btn-active-border-color: var(--shop-color-dark);
+}
+
+/* Navbar links */
+.shop-navbar .nav-link {
+  transition: opacity 0.15s ease;
+}
+
+.shop-navbar .nav-link:hover {
+  opacity: 0.7;
+}
+
+/* Product cards */
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+.product-img {
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.detail-img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
