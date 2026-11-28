@@ -1,12 +1,15 @@
 
 import './TrustRow.css'
 
-// CHANGE THESE WORDS so they are true for your shop
+// Type your support email between the quotes, for example "support@yourshop.com".
+// While it is empty, the support box shows plain text with no link.
+const SUPPORT_EMAIL = ''
+
+// Change these words if your shop's rules change.
 const items = [
   { title: 'Fast delivery', detail: 'Delivery in 3-5 days' },
-  { title: 'Easy returns', detail: 'Ask us about returns' },
-  { title: 'Secure checkout', detail: 'Safe and simple payment' },
-  { title: 'Customer support', detail: 'We reply to your questions' },
+  { title: 'Easy returns', detail: 'Returns accepted within 48 hours' },
+  { title: 'Secure checkout', detail: 'Pay securely with Paystack' },
 ]
 
 function TrustRow() {
@@ -19,6 +22,19 @@ function TrustRow() {
             <p>{item.detail}</p>
           </div>
         ))}
+
+        <div className="trust-item">
+          <strong>Customer support</strong>
+          <p>
+            {SUPPORT_EMAIL ? (
+              <a className="trust-link" href={`mailto:${SUPPORT_EMAIL}`}>
+                Email us during working hours
+              </a>
+            ) : (
+              'Email us during working hours'
+            )}
+          </p>
+        </div>
       </div>
     </section>
   )

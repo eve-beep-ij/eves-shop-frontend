@@ -23,3 +23,8 @@
   margin: 6px 0 0;
   color: #57534e;
 }
+
+.trust-link {
+  color: #c2410c;
+  text-decoration: underline;
+}
