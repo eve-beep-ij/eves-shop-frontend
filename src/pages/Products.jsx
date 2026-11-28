@@ -1,11 +1,16 @@
+
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import api from "../api";
 import ProductCard from "../components/ProductCard";
+import "../components/ProductFrames.css";
 
 export default function Products() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const category = searchParams.get("category") || "";
+
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
-  const [category, setCategory] = useState("");
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
@@ -35,8 +40,13 @@ export default function Products() {
     setSearch(searchInput.trim());
   };
 
+  const handleCategoryChange = (e) => {
+    const value = e.target.value;
+    setSearchParams(value ? { category: value } : {});
+  };
+
   return (
-    <div className="container py-4">
+    <div className="container py-4 framed">
       <h1 className="mb-4">Products</h1>
 
       <form className="row g-2 mb-4" onSubmit={handleSearch}>
@@ -52,7 +62,7 @@ export default function Products() {
           <select
             className="form-select"
             value={category}
-            onChange={(e) => setCategory(e.target.value)}
+            onChange={handleCategoryChange}
           >
             <option value="">All categories</option>
             {categories.map((c) => (

@@ -1,8 +1,10 @@
+
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import api from "../api";
 import { useCart } from "../context/CartContext";
 import { formatPrice } from "../utils/formatPrice";
+import "../components/ProductFrames.css";
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -59,7 +61,9 @@ export default function ProductDetail() {
       <div className="row g-4 mt-1">
         <div className="col-12 col-md-6">
           {product.image ? (
-            <img src={product.image} alt={product.name} className="detail-img rounded bg-white" />
+            <div className="detail-frame">
+              <img src={product.image} alt={product.name} className="detail-img rounded" />
+            </div>
           ) : (
             <div className="detail-img rounded bg-light d-flex align-items-center justify-content-center text-muted py-5">
               No image

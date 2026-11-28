@@ -10,6 +10,8 @@ export default function OrderSuccess() {
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [paying, setPaying] = useState(false);
+  const [payError, setPayError] = useState("");
 
   useEffect(() => {
     setLoading(true);
@@ -27,6 +29,20 @@ export default function OrderSuccess() {
       .finally(() => setLoading(false));
   }, [id]);
 
+  const handlePay = async () => {
+    setPayError("");
+    setPaying(true);
+    try {
+      const res = await api.post(`/orders/${id}/pay/`);
+      window.location.href = res.data.authorization_url;
+    } catch (err) {
+      setPayError(
+        err.response?.data?.detail || "Could not start the payment. Please try again."
+      );
+      setPaying(false);
+    }
+  };
+
   if (loading) {
     return <p className="container py-5">Loading...</p>;
   }
@@ -40,23 +56,49 @@ export default function OrderSuccess() {
     );
   }
 
+  const paid = order.payment_status === "paid";
+  const waiting = Boolean(order.payment_status) && !paid;
+
   return (
     <div className="container py-5">
       <div className="row justify-content-center">
         <div className="col-12 col-lg-7">
           <div className="text-center mb-4">
-            <h1 className="h2">Thank you for your order</h1>
+            <h1 className="h2">
+              {paid
+                ? "Payment received. Thank you!"
+                : waiting
+                ? "Your order is waiting for payment"
+                : "Thank you for your order"}
+            </h1>
             <p className="text-muted mb-0">
               Your order number is <strong>#{order.id}</strong>. You can follow its progress on
               the My Orders page.
             </p>
           </div>
 
+          {waiting && (
+            <div className="alert alert-warning text-center">
+              <p className="mb-2">We have not received your payment yet.</p>
+              {payError && <p className="text-danger mb-2">{payError}</p>}
+              <button className="btn btn-primary" onClick={handlePay} disabled={paying}>
+                {paying ? "Please wait..." : "Pay now"}
+              </button>
+            </div>
+          )}
+
           <div className="card shadow-sm">
             <div className="card-body p-4">
               <div className="d-flex justify-content-between align-items-center mb-3">
                 <h2 className="h5 mb-0">Order #{order.id}</h2>
-                <StatusBadge status={order.status} />
+                <div className="d-flex gap-2 align-items-center">
+                  {order.payment_status && (
+                    <span className={`badge ${paid ? "text-bg-success" : "text-bg-warning"}`}>
+                      {paid ? "Paid" : "Not paid"}
+                    </span>
+                  )}
+                  <StatusBadge status={order.status} />
+                </div>
               </div>
 
               {order.items.map((item) => (

@@ -1,33 +1,43 @@
 
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import api from "../api";
 import ProductCard from "../components/ProductCard";
+import Hero from "../components/Hero";
+import CategoryChips from "../components/CategoryChips";
+import TrustRow from "../components/TrustRow";
+import ShopByCategory from "../components/ShopByCategory";
+import "../components/ProductFrames.css";
+import "./HomeLayout.css";
 
 export default function Home() {
-  const [products, setProducts] = useState([]);
+  const [allProducts, setAllProducts] = useState([]);
+  const [categories, setCategories] = useState([]);
+
+  const products = allProducts.slice(0, 4);
 
   useEffect(() => {
     api
       .get("/products/")
-      .then((res) => setProducts(res.data.slice(0, 4)))
+      .then((res) => setAllProducts(res.data))
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    api
+      .get("/products/categories/")
+      .then((res) =>
+        setCategories(Array.isArray(res.data) ? res.data : res.data.results || [])
+      )
       .catch(() => {});
   }, []);
 
   return (
     <div>
-      <section className="bg-white border-bottom py-5">
-        <div className="container text-center">
-          <h1 className="display-5 fw-bold">Welcome to Eves Shop</h1>
-          <p className="lead text-muted">Quality products delivered to your door.</p>
-          <Link className="btn btn-brand btn-lg" to="/products">
-            Shop now
-          </Link>
-        </div>
-      </section>
+      <Hero product={allProducts[0]} />
+      <CategoryChips categories={categories} />
 
-      <section className="container py-5">
-        <h2 className="mb-4">Latest products</h2>
+      <section className="container py-5 framed">
+        <h2 className="mb-4">Best selling products</h2>
         {products.length === 0 ? (
           <p className="text-muted">No products yet.</p>
         ) : (
@@ -40,6 +50,9 @@ export default function Home() {
           </div>
         )}
       </section>
+
+      <TrustRow />
+      <ShopByCategory categories={categories} products={allProducts} />
     </div>
   );
 }

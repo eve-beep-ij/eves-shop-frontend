@@ -1,3 +1,4 @@
+
 import { useRef, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import api from "../api";
@@ -75,6 +76,7 @@ export default function Checkout() {
     }
 
     setSubmitting(true);
+    let redirecting = false;
     try {
       const res = await api.post("/orders/", {
         full_name: form.full_name.trim(),
@@ -87,9 +89,19 @@ export default function Checkout() {
           quantity: item.quantity,
         })),
       });
+      const order = res.data;
       placed.current = true;
       clearCart();
-      navigate(`/order-success/${res.data.id}`, { replace: true });
+
+      try {
+        // Ask Django for a Paystack payment link, then send the customer there.
+        const payRes = await api.post(`/orders/${order.id}/pay/`);
+        redirecting = true;
+        window.location.href = payRes.data.authorization_url;
+      } catch (payErr) {
+        // The order is saved but we could not start the payment.
+        navigate(`/order-success/${order.id}`, { replace: true });
+      }
     } catch (err) {
       if (err.response && err.response.status === 401) {
         // Login expired, so the protected route sends the customer to log in again.
@@ -98,7 +110,7 @@ export default function Checkout() {
       }
       setErrors(readErrors(err));
     } finally {
-      setSubmitting(false);
+      if (!redirecting) setSubmitting(false);
     }
   };
 
@@ -197,8 +209,11 @@ export default function Checkout() {
                 </div>
 
                 <button className="btn btn-primary btn-lg w-100 mt-4" type="submit" disabled={submitting}>
-                  {submitting ? "Placing order..." : "Place order"}
+                  {submitting ? "Please wait..." : "Place order and pay"}
                 </button>
+                <p className="text-muted small mt-2 mb-0">
+                  You will be taken to Paystack to pay securely.
+                </p>
               </form>
             </div>
           </div>

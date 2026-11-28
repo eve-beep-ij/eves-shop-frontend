@@ -1,0 +1,25 @@
+
+.trust {
+  background: #ffffff;
+  border-top: 1px solid #e7e5e4;
+  border-bottom: 1px solid #e7e5e4;
+}
+
+.trust-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 32px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  text-align: center;
+}
+
+.trust-item strong {
+  color: #1c1917;
+}
+
+.trust-item p {
+  margin: 6px 0 0;
+  color: #57534e;
+}

@@ -1,0 +1,71 @@
+.shop-cats-inner {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.shop-cats-inner h2 {
+  margin-bottom: 1.5rem;
+  color: #1c1917;
+}
+
+.shop-cats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.shop-cat-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 260px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #f4e6d8;
+  color: #1c1917;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.shop-cat-tile:nth-child(4n + 2) {
+  background: #e3ecdf;
+}
+
+.shop-cat-tile:nth-child(4n + 3) {
+  background: #e1e8f2;
+}
+
+.shop-cat-tile:nth-child(4n + 4) {
+  background: #f2dee0;
+}
+
+.shop-cat-tile:hover {
+  transform: translateY(-4px);
+}
+
+.shop-cat-img {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  margin-bottom: 12px;
+}
+
+.shop-cat-img img {
+  max-width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.shop-cat-name {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.shop-cat-link {
+  margin-top: 4px;
+  font-weight: 600;
+  color: #c2410c;
+}
