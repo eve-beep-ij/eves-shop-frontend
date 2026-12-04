@@ -1,6 +1,7 @@
 
 .hero {
-  background: #fff7ed;
+  background: var(--accent-soft);
+  overflow: hidden;
 }
 
 .hero-inner {
@@ -17,7 +18,7 @@
   margin: 0 0 12px;
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: #c2410c;
+  color: var(--accent-text);
 }
 
 .hero h1 {
@@ -25,6 +26,11 @@
   font-size: 52px;
   line-height: 1.05;
   color: #1c1917;
+}
+
+/* The highlighted word in the headline */
+.hero-highlight {
+  color: var(--nav-color);
 }
 
 .hero-sub {
@@ -40,99 +46,156 @@
   min-height: 48px;
   padding: 0 28px;
   border-radius: 999px;
-  background: #ea580c;
+  background: var(--nav-color);
   color: #ffffff;
   font-weight: 700;
   text-decoration: none;
 }
 
 .hero-btn:hover {
-  background: #c2410c;
+  background: var(--nav-color-dark);
 }
 
+/* The picture side: pieces are stacked in order, so they never drift apart.
+   margin-right: -64px makes this area (and the shape) reach further to the right. */
 .hero-visual {
   position: relative;
-  min-height: 420px;
-  border-radius: 32px;
-  background: #fdba74;
-}
-
-.hero-circle {
-  position: absolute;
-  right: 8%;
-  top: 10%;
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  background: #ea580c;
-}
-
-.hero-square {
-  position: absolute;
-  left: 8%;
-  top: 14%;
-  width: 90px;
-  height: 90px;
-  border-radius: 24px;
-  background: #fff7ed;
-}
-
-.hero-card {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 10%;
   display: flex;
-  gap: 16px;
+  flex-direction: column;
   align-items: center;
-  padding: 20px;
-  border-radius: 20px;
-  background: #ffffff;
-  box-shadow: 0 20px 50px rgba(28, 25, 23, 0.18);
+  justify-content: center;
+  min-height: 400px;
+  margin-right: -64px;
+  padding: 64px 0 36px;
   color: inherit;
   text-decoration: none;
+}
+
+/* The soft pale shape behind everything: a rounded square.
+   Order of the four numbers: top, right, bottom, left. */
+.hero-blob {
+  position: absolute;
+  inset: -4% 0 -4% 0;
+  border-radius: 40px;
+  background: var(--accent-mid);
+  opacity: 0.55;
+}
+
+/* The cart badge sits on the top-right corner of the square */
+.hero-badge {
+  position: absolute;
+  top: -24px;
+  right: -12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: var(--shop-color);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(28, 25, 23, 0.2);
+}
+
+/* The product photo, in the middle of the shape */
+.hero-photo {
+  position: relative;
+  z-index: 1;
+  width: 76%;
+  padding: 12px;
+  box-sizing: border-box;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(28, 25, 23, 0.18);
   transition: transform 0.2s;
 }
 
-.hero-card:hover {
+.hero-visual:hover .hero-photo {
   transform: translateY(-4px);
 }
 
-.hero-card-img {
-  width: 110px;
-  height: 110px;
-  flex: none;
-  padding: 6px;
-  box-sizing: border-box;
-  border-radius: 16px;
-  background: #ffedd5;
-}
-
-.hero-card-img img {
+.hero-photo img {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  max-height: 340px;
   object-fit: contain;
-  border-radius: 10px;
+  border-radius: 14px;
 }
 
-.hero-card-name {
+.hero-photo-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: #57534e;
+}
+
+/* The label overlaps the bottom-left corner of the photo */
+.hero-tag {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  margin: -44px 0 0 10%;
+  min-width: 200px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 16px 40px rgba(28, 25, 23, 0.18);
+}
+
+.hero-tag small {
+  display: block;
+  color: #57534e;
+}
+
+.hero-tag-name {
   font-weight: 700;
   color: #1c1917;
 }
 
-.hero-card-price {
-  margin: 4px 0 8px;
-  color: #57534e;
+.hero-tag-price {
+  margin: 2px 0 6px;
+  font-weight: 700;
+  color: #1c1917;
 }
 
-.hero-card-promo {
+.hero-tag-promo {
   font-size: 13px;
   font-weight: 700;
-  color: #c2410c;
+  color: var(--accent-text);
+}
+
+/* On smaller screens there is no spare room on the right, so switch the stretch off */
+@media (max-width: 1100px) {
+  .hero-visual {
+    margin-right: 0;
+  }
 }
 
 @media (max-width: 600px) {
   .hero h1 {
     font-size: 36px;
+  }
+
+  .hero-blob {
+    inset: -3% 0 -3% 0;
+    border-radius: 28px;
+  }
+
+  .hero-badge {
+    top: -20px;
+    right: -6px;
+  }
+
+  .hero-photo {
+    width: 86%;
+  }
+
+  .hero-tag {
+    margin-left: 6%;
   }
 }

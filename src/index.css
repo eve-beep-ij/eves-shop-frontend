@@ -1,19 +1,62 @@
 
 :root {
-  /* Golden amber: Add to cart and other buttons */
-  --shop-color: #d97706;
-  --shop-color-dark: #b45309;
-  --shop-color-darker: #92400e;
+  /* ---- Default palette: orange ---- */
 
-  /* Burnt orange: navbar and Shop now */
+  /* Navbar, Shop now, banner circle */
   --nav-color: #ea580c;
   --nav-color-dark: #c2410c;
   --nav-color-darker: #9a3412;
 
+  /* Buttons such as Add to cart */
+  --shop-color: #d97706;
+  --shop-color-dark: #b45309;
+  --shop-color-darker: #92400e;
+  --shop-rgb: 217, 119, 6;
+
+  /* Soft background shades and readable accent text */
+  --accent-soft: #fff7ed;
+  --accent-mid: #fdba74;
+  --accent-tint: #ffedd5;
+  --accent-text: #c2410c;
+
   --bs-primary: var(--shop-color);
-  --bs-primary-rgb: 217, 119, 6;
+  --bs-primary-rgb: var(--shop-rgb);
   --bs-link-color: var(--shop-color-dark);
   --bs-link-hover-color: var(--shop-color-darker);
+}
+
+/* ---- Green palette (inspired by your reference) ---- */
+:root[data-palette="green"] {
+  --nav-color: #166534;
+  --nav-color-dark: #14532d;
+  --nav-color-darker: #052e16;
+
+  --shop-color: #15803d;
+  --shop-color-dark: #166534;
+  --shop-color-darker: #14532d;
+  --shop-rgb: 21, 128, 61;
+
+  --accent-soft: #f0fdf4;
+  --accent-mid: #bbf7d0;
+  --accent-tint: #dcfce7;
+  --accent-text: #166534;
+}
+
+/* ---- Navy and gold palette ---- */
+:root[data-palette="navy"] {
+  --nav-color: #1e3a5f;
+  --nav-color-dark: #162d4a;
+  --nav-color-darker: #0f2038;
+
+  --shop-color: #a16207;
+  --shop-color-dark: #854d0e;
+  --shop-color-darker: #713f12;
+  --shop-rgb: 161, 98, 7;
+
+  --accent-soft: #fbf7ec;
+  --accent-mid: #e9d8a6;
+  --accent-tint: #f3e8c8;
+  --accent-text: #854d0e;
 }
 
 body {
@@ -24,7 +67,7 @@ body {
   background-color: var(--nav-color);
 }
 
-/* The cart number needs its own color, because the navbar is orange */
+/* The cart number needs its own color, because the navbar is colored */
 .shop-navbar .badge {
   background-color: #ffffff !important;
   color: var(--nav-color-darker) !important;
@@ -57,7 +100,7 @@ body {
   --bs-btn-disabled-border-color: var(--shop-color);
 }
 
-/* Burnt orange button (Shop now) */
+/* Main colored button (Shop now) */
 .btn-brand {
   --bs-btn-color: #ffffff;
   --bs-btn-bg: var(--nav-color);

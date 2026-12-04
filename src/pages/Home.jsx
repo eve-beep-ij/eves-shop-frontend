@@ -4,6 +4,7 @@ import api from "../api";
 import ProductCard from "../components/ProductCard";
 import Hero from "../components/Hero";
 import CategoryChips from "../components/CategoryChips";
+import HowItWorks from "../components/HowItWorks";
 import TrustRow from "../components/TrustRow";
 import ShopByCategory from "../components/ShopByCategory";
 import "../components/ProductFrames.css";
@@ -51,6 +52,7 @@ export default function Home() {
         )}
       </section>
 
+      <HowItWorks />
       <TrustRow />
       <ShopByCategory categories={categories} products={allProducts} />
     </div>

@@ -1,0 +1,38 @@
+
+.side-card {
+  background: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.side-title {
+  margin-bottom: 12px;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #57534e;
+}
+
+.side-link {
+  display: block;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #1c1917;
+  font-weight: 500;
+  text-align: left;
+}
+
+.side-link:hover {
+  background: var(--accent-soft);
+}
+
+.side-link.active {
+  background: var(--accent-tint);
+  color: var(--accent-text);
+  font-weight: 700;
+}

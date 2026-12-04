@@ -1,0 +1,49 @@
+
+.how h2 {
+  margin-bottom: 8px;
+  color: #1c1917;
+}
+
+.how-sub {
+  margin-bottom: 32px;
+  color: #57534e;
+}
+
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.how-step {
+  background: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.how-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--shop-color);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.how-step h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #1c1917;
+}
+
+.how-step p {
+  margin: 0;
+  color: #57534e;
+  line-height: 1.5;
+}

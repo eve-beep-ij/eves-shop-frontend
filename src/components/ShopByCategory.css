@@ -1,3 +1,4 @@
+
 .shop-cats-inner {
   padding-top: 64px;
   padding-bottom: 64px;
@@ -67,5 +68,5 @@
 .shop-cat-link {
   margin-top: 4px;
   font-weight: 600;
-  color: #c2410c;
+  color: var(--accent-text);
 }

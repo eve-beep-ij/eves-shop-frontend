@@ -1,0 +1,165 @@
+
+.site-nav {
+  padding: 0 24px;
+}
+
+/* Wide screens: logo on the left, links in the middle, cart and login on the right */
+.site-nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 68px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 24px;
+}
+
+.site-brand {
+  justify-self: start;
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.site-brand:hover {
+  color: #ffffff;
+}
+
+/* The centered links. Change the number after "gap" to change the spacing. */
+.nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+/* Moves the cart, Login and Register further to the right on wide screens.
+   The 64px is the most it will move. On smaller screens it moves less,
+   so nothing is ever cut off at the edge. Change 64px to move it more or less. */
+@media (min-width: 993px) {
+  .nav-right {
+    margin-right: clamp(-64px, calc((100vw - 1400px) / -2 - 24px), 0px);
+  }
+}
+
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.shop-navbar .nav-link {
+  padding: 6px 2px;
+  font-weight: 500;
+}
+
+.shop-navbar .nav-link.active {
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 #ffffff;
+}
+
+.nav-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* The hamburger button is hidden on wide screens */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  background: transparent;
+  color: #ffffff;
+}
+
+.nav-toggle:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Narrow screens (phones and small windows): hamburger menu */
+@media (max-width: 992px) {
+  .site-nav-inner {
+    min-height: 60px;
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      "brand cart toggle"
+      "links links links"
+      "auth auth auth";
+    column-gap: 12px;
+    row-gap: 0;
+  }
+
+  .site-brand {
+    grid-area: brand;
+  }
+
+  /* This makes the cart and the button act as direct pieces of the grid above */
+  .nav-right {
+    display: contents;
+  }
+
+  .nav-cart {
+    grid-area: cart;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    grid-area: toggle;
+  }
+
+  /* Closed: links and login are hidden */
+  .nav-links {
+    grid-area: links;
+    display: none;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav-auth {
+    grid-area: auth;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-bottom: 12px;
+  }
+
+  /* Open: show them as a list */
+  .site-nav.open .nav-links,
+  .site-nav.open .nav-auth {
+    display: flex;
+  }
+
+  .nav-links .nav-link,
+  .nav-auth .nav-link {
+    padding: 12px 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .shop-navbar .nav-link.active {
+    box-shadow: none;
+  }
+
+  .nav-hello {
+    padding: 12px 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .nav-auth .btn {
+    align-self: flex-start;
+  }
+}

@@ -25,6 +25,6 @@
 }
 
 .trust-link {
-  color: #c2410c;
+  color: var(--accent-text);
   text-decoration: underline;
 }
