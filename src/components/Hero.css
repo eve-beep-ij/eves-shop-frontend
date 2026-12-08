@@ -71,14 +71,14 @@
   text-decoration: none;
 }
 
-/* The soft pale shape behind everything: a rounded square.
+/* The shape behind everything: a rounded square.
+   Its color matches the first product card (same color as in ProductFrames.css).
    Order of the four numbers: top, right, bottom, left. */
 .hero-blob {
   position: absolute;
   inset: -4% 0 -4% 0;
   border-radius: 40px;
-  background: var(--accent-mid);
-  opacity: 0.55;
+  background: #f4e6d8;
 }
 
 /* The cart badge sits on the top-right corner of the square */
