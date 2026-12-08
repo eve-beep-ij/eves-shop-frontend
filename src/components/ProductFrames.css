@@ -1,9 +1,9 @@
 
-/* CARD 1 (the first card, the Rolex): change the color on the "background" line below */
+/* CARD 1 (the first card, the Rolex): same peach as the hero frame */
 .framed img {
   padding: 16px;
   object-fit: contain;
-  background: #f4e6d8;
+  background: #fed5aa;
 }
 
 /* CARD 2 */
@@ -21,9 +21,9 @@
   background: #f2dee0;
 }
 
-/* Colored frame for the single product page (same beige as card 1) */
+/* Colored frame for the single product page (same peach as card 1) */
 .detail-frame {
   padding: 24px;
   border-radius: 20px;
-  background: #f4e6d8;
+  background: #fed5aa;
 }

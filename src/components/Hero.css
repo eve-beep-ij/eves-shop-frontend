@@ -72,13 +72,13 @@
 }
 
 /* The shape behind everything: a rounded square.
-   Its color matches the first product card (same color as in ProductFrames.css).
+   Its color (#fed5aa) is the same as card 1 in ProductFrames.css.
    Order of the four numbers: top, right, bottom, left. */
 .hero-blob {
   position: absolute;
   inset: -4% 0 -4% 0;
   border-radius: 40px;
-  background: #f4e6d8;
+  background: #fed5aa;
 }
 
 /* The cart badge sits on the top-right corner of the square */
