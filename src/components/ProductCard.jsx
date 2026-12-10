@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { formatPrice } from "../utils/formatPrice";
@@ -5,11 +6,18 @@ import { formatPrice } from "../utils/formatPrice";
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
 
+  // true if the product name has the word "watch" in it (Wristwatch, Watch, etc.)
+  const isWatch = product.name.toLowerCase().includes("watch");
+
   return (
     <div className="card h-100 shadow-sm">
       <Link to={`/products/${product.slug}`}>
         {product.image ? (
-          <img src={product.image} className="card-img-top product-img" alt={product.name} />
+          <img
+            src={product.image}
+            className={`card-img-top product-img ${isWatch ? "watch-img" : ""}`}
+            alt={product.name}
+          />
         ) : (
           <div className="card-img-top product-img bg-light d-flex align-items-center justify-content-center text-muted">
             No image

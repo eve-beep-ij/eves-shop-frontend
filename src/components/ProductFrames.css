@@ -27,3 +27,8 @@
   border-radius: 20px;
   background: #fed5aa;
 }
+
+/* WATCHES: always the home page peach, no matter which card position they land in */
+.framed .row > div img.product-img.watch-img {
+  background: #fed5aa;
+}
