@@ -25,10 +25,10 @@
 .detail-frame {
   padding: 24px;
   border-radius: 20px;
-  background: #f2dee0;
+  background: #fed5aa;
 }
 
-/* WATCHES: always the home page peach, no matter which card position they land in */
-.framed .row > div img.product-img.watch-img {
+/* PRODUCTS PAGE: the very first card (the Rolex) is always peach */
+.framed .row .row > div:first-child img {
   background: #fed5aa;
 }
