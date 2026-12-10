@@ -19,7 +19,7 @@ export default function Contact() {
               <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
             </p>
           ) : (
-            <p className="mb-0 text-muted">Our email address will be shown here.</p>
+            <p className="mb-0 text-muted">messagemua@gmail.com</p>
           )}
         </div>
       </div>
